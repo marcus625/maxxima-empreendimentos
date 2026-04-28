@@ -44,7 +44,7 @@ export function Metrics() {
 
   return (
     <section
-      className="py-24 bg-muted/50 relative -mt-10 rounded-t-[3rem] z-20"
+      className="py-24 bg-white relative -mt-10 rounded-t-[3rem] z-20"
       ref={ref as React.RefObject<HTMLDivElement>}
     >
       <div className="container max-w-6xl">

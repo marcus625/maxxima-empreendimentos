@@ -15,7 +15,6 @@ export function RealEstate() {
 
   return (
     <section
-      id="portfolio"
       className="py-24 bg-white overflow-hidden"
       ref={ref as React.RefObject<HTMLDivElement>}
     >
@@ -31,7 +30,7 @@ export function RealEstate() {
               Real Estate
             </span>
             <h2 className="font-heading text-4xl md:text-5xl font-bold mb-6">
-              Imobiliário <span className="text-gradient">Corporativo</span>
+              Imobiliário <span className="text-primary">Corporativo</span>
             </h2>
             <p className="text-muted-foreground text-lg font-light leading-relaxed">
               Desenvolvimento de ativos prime em localizações estratégicas, focados em geração de
@@ -63,7 +62,7 @@ export function RealEstate() {
                       />
                     </div>
                     <div className="absolute top-4 right-4 z-10">
-                      <Badge className="bg-white/90 text-foreground hover:bg-white border-0 font-bold px-3 py-1 shadow-sm backdrop-blur-sm">
+                      <Badge className="bg-white/95 text-foreground hover:bg-white border border-border/50 font-bold px-3 py-1 shadow-sm backdrop-blur-sm">
                         Yield {project.yield}
                       </Badge>
                     </div>

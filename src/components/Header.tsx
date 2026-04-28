@@ -28,23 +28,18 @@ export function Header() {
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent',
+        'fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b',
         isScrolled
-          ? 'bg-background/95 backdrop-blur-md border-border py-4 shadow-sm'
-          : 'bg-transparent py-6',
+          ? 'bg-white/95 backdrop-blur-md border-border py-4 shadow-sm'
+          : 'bg-white/50 backdrop-blur-sm border-transparent py-6',
       )}
     >
       <div className="container flex items-center justify-between">
         <a href="#hero" className="flex items-center gap-2 z-50 relative">
-          <div className="w-8 h-8 bg-gradient-accent rounded-lg flex items-center justify-center shadow-sm">
+          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-sm">
             <span className="font-heading font-bold text-white text-xl">M</span>
           </div>
-          <span
-            className={cn(
-              'font-heading font-bold text-xl tracking-wide hidden sm:block',
-              isScrolled ? 'text-foreground' : 'text-white',
-            )}
-          >
+          <span className="font-heading font-bold text-xl tracking-wide hidden sm:block text-foreground">
             Maxxima
           </span>
         </a>
@@ -55,16 +50,13 @@ export function Header() {
             <button
               key={link.label}
               onClick={() => handleNavClick(link.href)}
-              className={cn(
-                'text-sm font-medium hover:text-primary transition-colors',
-                isScrolled ? 'text-muted-foreground' : 'text-white/90 hover:text-white',
-              )}
+              className="text-sm font-medium hover:text-primary transition-colors text-muted-foreground hover:text-foreground"
             >
               {link.label}
             </button>
           ))}
           <Button
-            className="bg-gradient-accent text-white font-semibold hover:scale-105 transition-transform ml-4 rounded-full px-6 shadow-md"
+            className="bg-primary hover:bg-primary/90 text-white font-semibold hover:scale-105 transition-transform ml-4 rounded-full px-6 shadow-md"
             onClick={() => handleNavClick('#contato')}
           >
             Agende uma Reunião Estratégica
@@ -75,11 +67,7 @@ export function Header() {
         <div className="md:hidden flex items-center">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className={cn(isScrolled ? 'text-foreground' : 'text-white')}
-              >
+              <Button variant="ghost" size="icon" className="text-foreground">
                 <Menu className="w-6 h-6" />
               </Button>
             </SheetTrigger>
@@ -95,7 +83,7 @@ export function Header() {
                   </button>
                 ))}
                 <Button
-                  className="bg-gradient-accent text-white font-semibold mt-4 w-full rounded-full shadow-md"
+                  className="bg-primary hover:bg-primary/90 text-white font-semibold mt-4 w-full rounded-full shadow-md"
                   onClick={() => handleNavClick('#contato')}
                 >
                   Agende uma Reunião Estratégica

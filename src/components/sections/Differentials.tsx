@@ -29,13 +29,13 @@ export function Differentials() {
   return (
     <section
       id="diferenciais"
-      className="py-24 bg-muted/30 relative"
+      className="py-24 bg-white relative"
       ref={ref as React.RefObject<HTMLDivElement>}
     >
       <div className="container max-w-6xl">
         <div className={cn('text-center mb-16 opacity-0', isInView && 'animate-fade-in-up')}>
           <h2 className="font-heading text-4xl md:text-5xl font-bold mb-6">
-            Nossos <span className="text-gradient">Diferenciais</span>
+            Nossos <span className="text-primary">Diferenciais</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto font-light">
             A tríade que baseia todas as nossas decisões de investimento e operação.

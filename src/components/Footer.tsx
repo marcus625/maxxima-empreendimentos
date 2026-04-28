@@ -1,10 +1,10 @@
 export function Footer() {
   return (
-    <footer className="bg-muted/30 border-t border-border py-16">
+    <footer className="bg-muted/50 border-t border-border py-16">
       <div className="container grid grid-cols-1 md:grid-cols-4 gap-12">
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-gradient-accent rounded-lg flex items-center justify-center shadow-sm">
+            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-sm">
               <span className="font-heading font-bold text-white text-xl">M</span>
             </div>
             <span className="font-heading font-bold text-xl tracking-wide text-foreground">

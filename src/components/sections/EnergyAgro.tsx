@@ -6,14 +6,14 @@ export function EnergyAgro() {
   const { ref, isInView } = useInView()
 
   return (
-    <section className="py-24 bg-white" ref={ref as React.RefObject<HTMLDivElement>}>
+    <section className="py-24 bg-muted/20" ref={ref as React.RefObject<HTMLDivElement>}>
       <div className="container max-w-6xl">
         <div className={cn('text-center mb-16 opacity-0', isInView && 'animate-fade-in-up')}>
           <span className="text-primary font-semibold tracking-widest text-sm uppercase bg-primary/10 px-4 py-2 rounded-full inline-block mb-4">
             Ativos Reais
           </span>
           <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground">
-            Sustentabilidade & <span className="text-gradient">Produtividade</span>
+            Sustentabilidade & <span className="text-primary">Produtividade</span>
           </h2>
         </div>
 

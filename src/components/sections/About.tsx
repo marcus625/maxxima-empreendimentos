@@ -17,24 +17,12 @@ export function About() {
             isInView && 'animate-fade-in-up',
           )}
         >
-          <div className="relative order-2 lg:order-1">
-            <div className="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-xl relative z-10">
-              <img
-                src="https://img.usecurling.com/p/600/800?q=corporate%20office%20bright"
-                alt="Corporate Office"
-                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-              />
-            </div>
-            {/* Decorative background element */}
-            <div className="absolute -bottom-8 -left-8 w-64 h-64 bg-secondary/10 rounded-full blur-3xl -z-0"></div>
-          </div>
-
-          <div className="space-y-8 order-1 lg:order-2">
+          <div className="space-y-8 order-1 lg:order-1">
             <span className="text-primary font-semibold tracking-widest text-sm uppercase bg-primary/10 px-4 py-2 rounded-full inline-block">
               Quem Somos
             </span>
             <h2 className="font-heading text-4xl md:text-5xl font-bold leading-tight text-foreground">
-              Construindo <span className="text-gradient">Legado</span> <br /> desde 2009.
+              Construindo <span className="text-primary">Legado</span> <br /> desde 2009.
             </h2>
 
             <div className="space-y-6 text-muted-foreground text-lg font-light leading-relaxed">
@@ -51,19 +39,31 @@ export function About() {
             </div>
 
             <div className="pt-8 flex flex-col sm:flex-row gap-6">
-              <div className="bg-white p-6 rounded-2xl shadow-sm border border-border/50 flex-1 hover:shadow-md transition-shadow">
+              <div className="bg-muted/30 p-6 rounded-2xl border border-border/50 flex-1 hover:shadow-sm transition-shadow">
                 <p className="text-4xl font-heading font-bold text-foreground mb-2">R$ 1.2B</p>
                 <p className="text-sm text-muted-foreground font-semibold uppercase tracking-wider">
                   Equity Proprietary
                 </p>
               </div>
-              <div className="bg-white p-6 rounded-2xl shadow-sm border border-border/50 flex-1 hover:shadow-md transition-shadow">
+              <div className="bg-muted/30 p-6 rounded-2xl border border-border/50 flex-1 hover:shadow-sm transition-shadow">
                 <p className="text-4xl font-heading font-bold text-foreground mb-2">3</p>
                 <p className="text-sm text-muted-foreground font-semibold uppercase tracking-wider">
                   Setores de Atuação
                 </p>
               </div>
             </div>
+          </div>
+
+          <div className="relative order-2 lg:order-2">
+            <div className="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-lg border border-border/50 relative z-10">
+              <img
+                src="https://img.usecurling.com/p/600/800?q=team%20office%20professional%20light"
+                alt="Corporate Office"
+                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+            {/* Decorative background element */}
+            <div className="absolute -bottom-8 -right-8 w-64 h-64 bg-primary/10 rounded-full blur-3xl -z-0"></div>
           </div>
         </div>
       </div>

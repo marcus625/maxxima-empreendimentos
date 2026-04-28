@@ -16,11 +16,15 @@ export function Portfolio() {
   const [selectedItem, setSelectedItem] = useState<(typeof portfolioItems)[0] | null>(null)
 
   return (
-    <section className="py-24 bg-background" ref={ref as React.RefObject<HTMLDivElement>}>
+    <section
+      id="portfolio"
+      className="py-24 bg-muted/20"
+      ref={ref as React.RefObject<HTMLDivElement>}
+    >
       <div className="container">
         <div className={cn('mb-16 text-center opacity-0', isInView && 'animate-fade-in-up')}>
           <h2 className="font-heading text-4xl font-bold mb-4">
-            Galeria de <span className="text-gradient">Ativos</span>
+            Galeria de <span className="text-primary">Ativos</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto font-light">
             Conheça os detalhes de nossos projetos mais emblemáticos.
@@ -51,13 +55,15 @@ export function Portfolio() {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
-                <span className="text-secondary text-xs font-bold uppercase tracking-wider mb-2 bg-black/30 w-fit px-3 py-1 rounded-full backdrop-blur-md">
+              <div className="absolute inset-0 bg-white/90 backdrop-blur-sm flex flex-col justify-center p-8 opacity-0 group-hover:opacity-100 transition-all duration-500 text-center">
+                <span className="text-primary text-xs font-bold uppercase tracking-wider mb-3">
                   {item.category}
                 </span>
-                <h3 className="font-heading text-2xl font-bold text-white mb-2">{item.title}</h3>
-                <p className="text-white/80 text-sm flex items-center gap-1 font-medium transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                  <MapPin className="w-4 h-4" /> {item.location}
+                <h3 className="font-heading text-2xl font-bold text-foreground mb-3 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  {item.title}
+                </h3>
+                <p className="text-muted-foreground text-sm flex items-center justify-center gap-1 font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+                  <MapPin className="w-4 h-4 text-primary" /> {item.location}
                 </p>
               </div>
             </div>

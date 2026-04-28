@@ -55,7 +55,7 @@ export function Contact() {
   return (
     <section
       id="contato"
-      className="py-24 bg-white relative"
+      className="py-24 bg-muted/20 relative"
       ref={ref as React.RefObject<HTMLDivElement>}
     >
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-full bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
@@ -66,7 +66,7 @@ export function Contact() {
             Contato
           </span>
           <h2 className="font-heading text-4xl md:text-5xl font-bold mb-6">
-            Relacionamento com <span className="text-gradient">Investidores</span>
+            Relacionamento com <span className="text-primary">Investidores</span>
           </h2>
           <p className="text-muted-foreground text-lg font-light">
             Preencha o formulário abaixo para acessar informações restritas ou iniciar uma conversa
@@ -94,7 +94,7 @@ export function Contact() {
                         <Input
                           placeholder="Seu nome"
                           {...field}
-                          className="bg-muted/50 border-border/50 h-12 rounded-xl focus-visible:ring-primary"
+                          className="bg-muted/20 border-border h-12 rounded-xl focus-visible:ring-primary shadow-sm"
                         />
                       </FormControl>
                       <FormMessage />
@@ -111,7 +111,7 @@ export function Contact() {
                         <Input
                           placeholder="seu@email.com"
                           {...field}
-                          className="bg-muted/50 border-border/50 h-12 rounded-xl focus-visible:ring-primary"
+                          className="bg-muted/20 border-border h-12 rounded-xl focus-visible:ring-primary shadow-sm"
                         />
                       </FormControl>
                       <FormMessage />
@@ -128,7 +128,7 @@ export function Contact() {
                         <Input
                           placeholder="(11) 99999-9999"
                           {...field}
-                          className="bg-muted/50 border-border/50 h-12 rounded-xl focus-visible:ring-primary"
+                          className="bg-muted/20 border-border h-12 rounded-xl focus-visible:ring-primary shadow-sm"
                         />
                       </FormControl>
                       <FormMessage />
@@ -147,7 +147,7 @@ export function Contact() {
                         <Input
                           placeholder="Nome da empresa"
                           {...field}
-                          className="bg-muted/50 border-border/50 h-12 rounded-xl focus-visible:ring-primary"
+                          className="bg-muted/20 border-border h-12 rounded-xl focus-visible:ring-primary shadow-sm"
                         />
                       </FormControl>
                       <FormMessage />
@@ -164,7 +164,7 @@ export function Contact() {
                     <FormControl>
                       <Textarea
                         placeholder="Descreva seu interesse em nossos projetos..."
-                        className="min-h-[150px] bg-muted/50 border-border/50 rounded-xl resize-none focus-visible:ring-primary p-4"
+                        className="min-h-[150px] bg-muted/20 border-border shadow-sm rounded-xl resize-none focus-visible:ring-primary p-4"
                         {...field}
                       />
                     </FormControl>
@@ -174,7 +174,7 @@ export function Contact() {
               />
               <Button
                 type="submit"
-                className="w-full bg-gradient-accent text-white font-bold text-lg h-14 rounded-full hover:scale-[1.02] transition-transform shadow-lg"
+                className="w-full bg-primary hover:bg-primary/90 text-white font-bold text-lg h-14 rounded-full hover:scale-[1.02] transition-transform shadow-lg"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? 'Enviando...' : 'Enviar Mensagem'}

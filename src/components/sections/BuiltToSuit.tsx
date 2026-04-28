@@ -15,7 +15,7 @@ export function BuiltToSuit() {
 
   return (
     <section
-      className="py-24 bg-muted/30 relative overflow-hidden"
+      className="py-24 bg-white relative overflow-hidden border-y border-border/50"
       ref={ref as React.RefObject<HTMLDivElement>}
     >
       <div className="container max-w-6xl">
@@ -31,7 +31,7 @@ export function BuiltToSuit() {
                 Soluções Corporativas
               </span>
               <h2 className="font-heading text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                Built <span className="text-gradient">to Suit</span>
+                Built <span className="text-primary">to Suit</span>
               </h2>
               <p className="text-muted-foreground text-lg font-light leading-relaxed">
                 Desenvolvemos instalações sob medida para a operação da sua empresa. Absorvemos a
@@ -43,8 +43,8 @@ export function BuiltToSuit() {
             <ul className="space-y-5">
               {features.map((feature, idx) => (
                 <li key={idx} className="flex items-start gap-4">
-                  <div className="mt-1 bg-secondary/20 rounded-full p-1 shrink-0">
-                    <CheckCircle2 className="w-5 h-5 text-secondary" />
+                  <div className="mt-1 bg-primary/10 rounded-full p-1 shrink-0">
+                    <CheckCircle2 className="w-5 h-5 text-primary" />
                   </div>
                   <span className="text-foreground font-medium text-lg leading-relaxed">
                     {feature}
@@ -63,7 +63,7 @@ export function BuiltToSuit() {
               />
             </div>
             {/* Accent box */}
-            <div className="absolute -right-8 -bottom-8 w-64 h-64 bg-gradient-accent rounded-full opacity-10 blur-3xl -z-0"></div>
+            <div className="absolute -right-8 -bottom-8 w-64 h-64 bg-primary/10 rounded-full blur-3xl -z-0"></div>
           </div>
         </div>
       </div>

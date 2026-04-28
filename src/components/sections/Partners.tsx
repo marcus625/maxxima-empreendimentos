@@ -2,7 +2,7 @@ import { partnersLogos } from '@/lib/data'
 
 export function Partners() {
   return (
-    <section className="py-12 bg-card border-y border-border overflow-hidden flex flex-col items-center justify-center">
+    <section className="py-12 bg-white border-y border-border overflow-hidden flex flex-col items-center justify-center">
       <p className="text-center text-sm font-semibold text-muted-foreground uppercase tracking-widest mb-8">
         Parceiros Estratégicos & Instituições Financeiras
       </p>
