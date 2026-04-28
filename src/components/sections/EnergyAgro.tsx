@@ -1,87 +1,89 @@
 import { useInView } from '@/hooks/use-in-view'
 import { cn } from '@/lib/utils'
+import { Sun, Leaf } from 'lucide-react'
 
 export function EnergyAgro() {
   const { ref, isInView } = useInView()
 
   return (
-    <section className="bg-background relative" ref={ref as React.RefObject<HTMLDivElement>}>
-      {/* Energia Section */}
-      <div className="relative min-h-[60vh] flex items-center">
-        <div className="absolute inset-0 z-0">
-          <img
-            src="https://img.usecurling.com/p/1440/600?q=solar%20panels&color=black"
-            alt="Energia Solar"
-            className="w-full h-full object-cover opacity-60"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
+    <section className="py-24 bg-white" ref={ref as React.RefObject<HTMLDivElement>}>
+      <div className="container max-w-6xl">
+        <div className={cn('text-center mb-16 opacity-0', isInView && 'animate-fade-in-up')}>
+          <span className="text-primary font-semibold tracking-widest text-sm uppercase bg-primary/10 px-4 py-2 rounded-full inline-block mb-4">
+            Ativos Reais
+          </span>
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground">
+            Sustentabilidade & <span className="text-gradient">Produtividade</span>
+          </h2>
         </div>
 
-        <div className="container relative z-10">
-          <div className={cn('max-w-2xl opacity-0', isInView && 'animate-fade-in-up')}>
-            <span className="text-primary font-bold tracking-widest text-sm uppercase mb-4 block">
-              Geração Limpa
-            </span>
-            <h2 className="font-heading text-4xl md:text-5xl font-bold mb-6">Energia Renováveis</h2>
-            <p className="text-muted-foreground text-lg mb-8 font-light leading-relaxed">
-              Investimentos estratégicos em matrizes energéticas limpas, principalmente
-              fotovoltaica. Modelagem financeira robusta garantindo contratos PPA (Power Purchase
-              Agreement) de longo prazo e alta TIR.
-            </p>
-            <div className="flex gap-12 border-l-2 border-primary pl-6">
-              <div>
-                <p className="text-3xl font-heading font-bold text-white">
-                  450<span className="text-primary">MWp</span>
-                </p>
-                <p className="text-sm text-muted-foreground uppercase">Pipeline Ativo</p>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Energia Section */}
+          <div
+            className={cn(
+              'bg-white rounded-[2rem] overflow-hidden shadow-sm border border-border/50 hover:shadow-xl transition-all duration-500 group opacity-0 flex flex-col',
+              isInView && 'animate-fade-in-up',
+            )}
+            style={{ animationDelay: '100ms' }}
+          >
+            <div className="aspect-[16/9] overflow-hidden relative">
+              <img
+                src="https://img.usecurling.com/p/800/500?q=solar%20panels%20clean"
+                alt="Energia Solar"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md p-3 rounded-full shadow-sm">
+                <Sun className="w-6 h-6 text-primary" />
               </div>
-              <div>
-                <p className="text-3xl font-heading font-bold text-white">
-                  {'>'}15<span className="text-primary">%</span>
+            </div>
+            <div className="p-8 md:p-10 flex flex-col flex-1">
+              <h3 className="font-heading text-3xl font-bold mb-4">Energia Renovável</h3>
+              <p className="text-muted-foreground text-lg mb-8 font-light leading-relaxed flex-1">
+                Investimentos estratégicos em matrizes energéticas limpas. Modelagem financeira
+                robusta garantindo contratos de longo prazo e alta previsibilidade de caixa.
+              </p>
+              <div className="flex items-end gap-3 pt-6 border-t border-border/50">
+                <p className="text-5xl font-heading font-bold text-foreground">
+                  150<span className="text-2xl text-primary">MWp</span>
                 </p>
-                <p className="text-sm text-muted-foreground uppercase">TIR Projetada</p>
+                <p className="text-sm text-muted-foreground uppercase font-semibold pb-1.5 tracking-wider">
+                  Foco Operacional
+                </p>
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Agropecuária Section */}
-      <div className="relative min-h-[60vh] flex items-center border-t border-border/50">
-        <div className="absolute inset-0 z-0">
-          <img
-            src="https://img.usecurling.com/p/1440/600?q=agriculture%20drone&color=black"
-            alt="Agropecuária"
-            className="w-full h-full object-cover opacity-60"
-          />
-          <div className="absolute inset-0 bg-gradient-to-l from-background via-background/80 to-transparent" />
-        </div>
-
-        <div className="container relative z-10 flex justify-end">
+          {/* Agropecuária Section */}
           <div
-            className={cn('max-w-2xl text-right opacity-0', isInView && 'animate-fade-in-up')}
+            className={cn(
+              'bg-white rounded-[2rem] overflow-hidden shadow-sm border border-border/50 hover:shadow-xl transition-all duration-500 group opacity-0 flex flex-col',
+              isInView && 'animate-fade-in-up',
+            )}
             style={{ animationDelay: '200ms' }}
           >
-            <span className="text-primary font-bold tracking-widest text-sm uppercase mb-4 block">
-              Agronegócio de Precisão
-            </span>
-            <h2 className="font-heading text-4xl md:text-5xl font-bold mb-6">Agropecuária</h2>
-            <p className="text-muted-foreground text-lg mb-8 font-light leading-relaxed">
-              Integração de tecnologia de ponta na gestão de terras produtivas. Foco na valorização
-              fundiária combinada com rentabilidade operacional safra a safra.
-            </p>
-            <div className="flex gap-12 border-r-2 border-primary pr-6 justify-end">
-              <div className="text-right">
-                <p className="text-3xl font-heading font-bold text-white">
-                  50K<span className="text-primary">+</span>
-                </p>
-                <p className="text-sm text-muted-foreground uppercase">Hectares Geridos</p>
+            <div className="aspect-[16/9] overflow-hidden relative">
+              <img
+                src="https://img.usecurling.com/p/800/500?q=agriculture%20farm%20green"
+                alt="Agropecuária"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md p-3 rounded-full shadow-sm">
+                <Leaf className="w-6 h-6 text-green-600" />
               </div>
-              <div className="text-right">
-                <p className="text-3xl font-heading font-bold text-white">
-                  100<span className="text-primary">%</span>
+            </div>
+            <div className="p-8 md:p-10 flex flex-col flex-1">
+              <h3 className="font-heading text-3xl font-bold mb-4">Agropecuária</h3>
+              <p className="text-muted-foreground text-lg mb-8 font-light leading-relaxed flex-1">
+                Integração de tecnologia de ponta na gestão de terras produtivas. Foco na
+                valorização fundiária combinada com rentabilidade operacional safra a safra.
+              </p>
+              <div className="flex items-end gap-3 pt-6 border-t border-border/50">
+                <p className="text-5xl font-heading font-bold text-foreground">
+                  50K<span className="text-2xl text-green-600">ha</span>
                 </p>
-                <p className="text-sm text-muted-foreground uppercase">ESG Compliant</p>
+                <p className="text-sm text-muted-foreground uppercase font-semibold pb-1.5 tracking-wider">
+                  Terras Geridas
+                </p>
               </div>
             </div>
           </div>

@@ -10,49 +10,26 @@ html {
 
 @layer base {
   :root {
-    --background: 0 8% 10%; /* #1b1717ish */
-    --foreground: 0 0% 90%;
-    --card: 0 8% 13%;
-    --card-foreground: 0 0% 90%;
-    --popover: 0 8% 10%;
-    --popover-foreground: 0 0% 90%;
-    --primary: 32 100% 51%; /* #ff7a03 */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 45 100% 50%; /* #ffbf00 */
-    --secondary-foreground: 0 8% 10%;
-    --muted: 0 8% 18%;
-    --muted-foreground: 0 0% 64%; /* #a3a3a3 */
-    --accent: 0 8% 20%;
-    --accent-foreground: 0 0% 90%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 0 8% 20%;
-    --input: 0 8% 20%;
-    --ring: 32 100% 51%;
-    --radius: 0.5rem;
-  }
-
-  /* Force dark mode colors always as it's a premium dark theme */
-  .dark {
-    --background: 0 8% 10%;
-    --foreground: 0 0% 90%;
-    --card: 0 8% 13%;
-    --card-foreground: 0 0% 90%;
-    --popover: 0 8% 10%;
-    --popover-foreground: 0 0% 90%;
+    --background: 0 0% 100%;
+    --foreground: 0 8% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 8% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 8% 10%;
     --primary: 32 100% 51%;
     --primary-foreground: 0 0% 100%;
     --secondary: 45 100% 50%;
     --secondary-foreground: 0 8% 10%;
-    --muted: 0 8% 18%;
-    --muted-foreground: 0 0% 64%;
-    --accent: 0 8% 20%;
-    --accent-foreground: 0 0% 90%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 8% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 0 8% 20%;
-    --input: 0 8% 20%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
     --ring: 32 100% 51%;
+    --radius: 1rem;
   }
 
   * {

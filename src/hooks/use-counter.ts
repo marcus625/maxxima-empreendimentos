@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 
 export function useCounter(end: number, duration: number = 2000, start: boolean = false) {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState<number>(0)
 
   useEffect(() => {
     if (!start) return
@@ -15,7 +15,8 @@ export function useCounter(end: number, duration: number = 2000, start: boolean 
       // Easing function for smoother counter (easeOutExpo)
       const easeOut = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress)
 
-      setCount(Math.floor(easeOut * end))
+      const current = easeOut * end
+      setCount(Number.isInteger(end) ? Math.floor(current) : Number(current.toFixed(1)))
 
       if (progress < 1) {
         animationFrame = window.requestAnimationFrame(step)

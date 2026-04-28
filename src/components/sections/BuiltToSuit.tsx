@@ -15,34 +15,22 @@ export function BuiltToSuit() {
 
   return (
     <section
-      className="py-24 bg-card border-y border-border"
+      className="py-24 bg-muted/30 relative overflow-hidden"
       ref={ref as React.RefObject<HTMLDivElement>}
     >
-      <div className="container">
+      <div className="container max-w-6xl">
         <div
           className={cn(
-            'grid grid-cols-1 lg:grid-cols-2 gap-16 items-center opacity-0',
+            'grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24 items-center opacity-0',
             isInView && 'animate-fade-in-up',
           )}
         >
-          <div className="order-2 lg:order-1 relative">
-            <div className="aspect-square md:aspect-video lg:aspect-[4/5] rounded-xl overflow-hidden shadow-2xl relative z-10">
-              <img
-                src="https://img.usecurling.com/p/800/800?q=logistics%20warehouse&color=black"
-                alt="Built to suit operations"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            {/* Accent box */}
-            <div className="absolute -left-6 -bottom-6 w-32 h-32 bg-primary/10 rounded-br-3xl -z-0 hidden md:block"></div>
-          </div>
-
-          <div className="order-1 lg:order-2 space-y-8">
+          <div className="space-y-8">
             <div>
-              <span className="text-primary font-semibold tracking-widest text-sm uppercase mb-2 block">
+              <span className="text-primary font-semibold tracking-widest text-sm uppercase bg-primary/10 px-4 py-2 rounded-full inline-block mb-4">
                 Soluções Corporativas
               </span>
-              <h2 className="font-heading text-4xl md:text-5xl font-bold mb-6">
+              <h2 className="font-heading text-4xl md:text-5xl font-bold mb-6 text-foreground">
                 Built <span className="text-gradient">to Suit</span>
               </h2>
               <p className="text-muted-foreground text-lg font-light leading-relaxed">
@@ -52,14 +40,30 @@ export function BuiltToSuit() {
               </p>
             </div>
 
-            <ul className="space-y-4">
+            <ul className="space-y-5">
               {features.map((feature, idx) => (
                 <li key={idx} className="flex items-start gap-4">
-                  <CheckCircle2 className="w-6 h-6 text-primary shrink-0 mt-0.5" />
-                  <span className="text-foreground">{feature}</span>
+                  <div className="mt-1 bg-secondary/20 rounded-full p-1 shrink-0">
+                    <CheckCircle2 className="w-5 h-5 text-secondary" />
+                  </div>
+                  <span className="text-foreground font-medium text-lg leading-relaxed">
+                    {feature}
+                  </span>
                 </li>
               ))}
             </ul>
+          </div>
+
+          <div className="relative">
+            <div className="aspect-square md:aspect-[4/3] lg:aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl relative z-10">
+              <img
+                src="https://img.usecurling.com/p/800/800?q=logistics%20warehouse%20modern"
+                alt="Built to suit operations"
+                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+            {/* Accent box */}
+            <div className="absolute -right-8 -bottom-8 w-64 h-64 bg-gradient-accent rounded-full opacity-10 blur-3xl -z-0"></div>
           </div>
         </div>
       </div>

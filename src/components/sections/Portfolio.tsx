@@ -29,30 +29,35 @@ export function Portfolio() {
 
         <div
           className={cn(
-            'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 opacity-0',
+            'columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 opacity-0',
             isInView && 'animate-fade-in-up',
           )}
         >
-          {portfolioItems.map((item) => (
+          {portfolioItems.map((item, idx) => (
             <div
               key={item.id}
-              className="group relative aspect-square overflow-hidden rounded-xl cursor-pointer bg-muted"
+              className="break-inside-avoid group relative overflow-hidden rounded-[2rem] cursor-pointer bg-white shadow-sm hover:shadow-xl transition-all duration-500 border border-border/50"
               onClick={() => setSelectedItem(item)}
             >
-              <img
-                src={item.image}
-                alt={item.title}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent flex flex-col justify-end p-6">
-                <span className="text-primary text-xs font-bold uppercase tracking-wider mb-2">
+              <div
+                className={cn(
+                  'overflow-hidden relative',
+                  idx % 2 === 0 ? 'aspect-[4/5]' : 'aspect-square',
+                )}
+              >
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
+                <span className="text-secondary text-xs font-bold uppercase tracking-wider mb-2 bg-black/30 w-fit px-3 py-1 rounded-full backdrop-blur-md">
                   {item.category}
                 </span>
-                <h3 className="font-heading text-xl font-bold text-white mb-1 group-hover:text-primary transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-gray-300 text-sm flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-4 group-hover:translate-y-0 duration-300">
-                  <MapPin className="w-3 h-3" /> {item.location}
+                <h3 className="font-heading text-2xl font-bold text-white mb-2">{item.title}</h3>
+                <p className="text-white/80 text-sm flex items-center gap-1 font-medium transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                  <MapPin className="w-4 h-4" /> {item.location}
                 </p>
               </div>
             </div>
@@ -61,7 +66,7 @@ export function Portfolio() {
 
         {/* Modal/Dialog */}
         <Dialog open={!!selectedItem} onOpenChange={(open) => !open && setSelectedItem(null)}>
-          <DialogContent className="max-w-4xl bg-card border-border p-0 overflow-hidden">
+          <DialogContent className="max-w-4xl bg-white border-border/50 p-0 overflow-hidden rounded-[2rem]">
             {selectedItem && (
               <div className="grid md:grid-cols-2 h-full max-h-[80vh]">
                 <div className="h-64 md:h-full relative bg-muted">
@@ -70,16 +75,16 @@ export function Portfolio() {
                     alt={selectedItem.title}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute top-4 left-4 bg-background/80 backdrop-blur px-3 py-1 rounded text-xs font-bold text-primary">
+                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold text-primary shadow-sm">
                     {selectedItem.category}
                   </div>
                 </div>
-                <div className="p-8 flex flex-col h-full overflow-y-auto">
-                  <DialogHeader className="mb-6 text-left">
-                    <DialogTitle className="font-heading text-3xl mb-2">
+                <div className="p-8 md:p-12 flex flex-col h-full overflow-y-auto bg-white">
+                  <DialogHeader className="mb-8 text-left">
+                    <DialogTitle className="font-heading text-4xl mb-4 text-foreground">
                       {selectedItem.title}
                     </DialogTitle>
-                    <DialogDescription className="text-base text-muted-foreground">
+                    <DialogDescription className="text-lg text-muted-foreground leading-relaxed">
                       {selectedItem.description}
                     </DialogDescription>
                   </DialogHeader>

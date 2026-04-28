@@ -3,7 +3,6 @@ export const navigationLinks = [
   { label: 'Quem Somos', href: '#quem-somos' },
   { label: 'Portfólio', href: '#portfolio' },
   { label: 'Diferenciais', href: '#diferenciais' },
-  { label: 'Contato', href: '#contato' },
 ]
 
 export const realEstateProjects = [
