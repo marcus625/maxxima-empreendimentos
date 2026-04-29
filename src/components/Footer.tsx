@@ -3,17 +3,15 @@ export function Footer() {
     <footer className="bg-muted/50 border-t border-border py-16">
       <div className="container grid grid-cols-1 md:grid-cols-4 gap-12">
         <div className="space-y-4">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-sm">
-              <span className="font-heading font-bold text-white text-xl">M</span>
-            </div>
-            <span className="font-heading font-bold text-xl tracking-wide text-foreground">
-              Maxxima
-            </span>
+          <div>
+            <img
+              src="/Maxxima-Preta.png"
+              alt="Maxxima Empreendimentos"
+              className="h-8 w-auto"
+            />
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Solidez. Execução. Diversificação. Seu parceiro para investimentos reais de alto
-            impacto.
+            Empreendimentos imobiliários, energia e agropecuária.
           </p>
         </div>
 
@@ -26,34 +24,44 @@ export function Footer() {
               </a>
             </li>
             <li>
+              <a href="#atuacao" className="hover:text-primary transition-colors">
+                Atuação
+              </a>
+            </li>
+            <li>
               <a href="#portfolio" className="hover:text-primary transition-colors">
                 Portfólio
               </a>
             </li>
             <li>
-              <a href="#diferenciais" className="hover:text-primary transition-colors">
-                Diferenciais
+              <a href="#built-to-suit" className="hover:text-primary transition-colors">
+                Built to Suit
+              </a>
+            </li>
+            <li>
+              <a href="#contato" className="hover:text-primary transition-colors">
+                Contato
               </a>
             </li>
           </ul>
         </div>
 
         <div>
-          <h4 className="font-heading font-semibold text-lg mb-4 text-foreground">Setores</h4>
+          <h4 className="font-heading font-semibold text-lg mb-4 text-foreground">Informações</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li>Imobiliário & Built to Suit</li>
-            <li>Energia Renovável</li>
-            <li>Agropecuária Sustentável</li>
+            <li>E-mail</li>
+            <li>Telefone</li>
+            <li>Endereço</li>
+            <li>Redes sociais</li>
           </ul>
         </div>
 
         <div>
           <h4 className="font-heading font-semibold text-lg mb-4 text-foreground">Contato</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li>Av. Brigadeiro Faria Lima, 3477</li>
-            <li>Itaim Bibi, São Paulo - SP</li>
+            <li>Endereço institucional</li>
             <li>contato@maxxima.com.br</li>
-            <li>+55 11 3000-0000</li>
+            <li>+55 81 0000-0000</li>
           </ul>
         </div>
       </div>

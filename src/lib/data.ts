@@ -1,106 +1,303 @@
 export const navigationLinks = [
-  { label: 'Home', href: '#hero' },
-  { label: 'Quem Somos', href: '#quem-somos' },
+  { label: 'Quem somos', href: '#quem-somos' },
+  { label: 'Atuação', href: '#atuacao' },
   { label: 'Portfólio', href: '#portfolio' },
-  { label: 'Diferenciais', href: '#diferenciais' },
+  { label: 'Built to Suit', href: '#built-to-suit' },
+  { label: 'Projetos', href: '#projetos' },
+  { label: 'Contato', href: '#contato' },
 ]
 
-export const realEstateProjects = [
+export const quickHighlights = [
+  '19 anos de atuação',
+  'Empreendimentos imobiliários, energia e agropecuária',
+  'Projetos Built to Suit e locação corporativa',
+  'Atuação em diferentes estados brasileiros',
+]
+
+export const businessAreas = [
   {
-    id: 1,
-    title: 'Edifício Maxxima Corporate',
-    location: 'Faria Lima, São Paulo',
-    yield: '> 9.5%',
-    image: 'https://img.usecurling.com/p/800/600?q=modern%20skyscraper',
+    title: 'Imobiliário',
+    description:
+      'Empreendimentos corporativos, logísticos, comerciais, educacionais e de serviços.',
   },
   {
-    id: 2,
-    title: 'Complexo Logístico Alpha',
-    location: 'Cajamar, SP',
-    yield: '> 11.2%',
-    image: 'https://img.usecurling.com/p/800/600?q=logistics%20warehouse',
+    title: 'Energia',
+    description: 'Participação em hidrelétricas, PCHs e parques eólicos.',
   },
   {
-    id: 3,
-    title: 'Residencial High-End',
-    location: 'Jardins, São Paulo',
-    yield: '> 8.5%',
-    image: 'https://img.usecurling.com/p/800/600?q=luxury%20apartment',
+    title: 'Agropecuária',
+    description: 'Propriedades produtivas para cria, recria, engorda e integração produtiva.',
+  },
+]
+
+export const impactMetrics = [
+  { value: '19 anos', label: 'de atuação empresarial' },
+  { value: '500 mil m²+', label: 'de ABL apresentada no portfólio imobiliário' },
+  { value: '260 MW+', label: 'em capacidade instalada citada nos ativos de energia' },
+  { value: '22 mil ha+', label: 'em propriedades rurais apresentadas' },
+  {
+    value: 'Contratos de longo prazo',
+    label: 'com operadores, empresas e instituições de diferentes setores',
+  },
+]
+
+export const realEstateSegments = [
+  {
+    title: 'Galpões e condomínios logísticos',
+    description:
+      'Estruturas planejadas para operações que exigem área, acesso, eficiência e capacidade de expansão.',
+    image: '/galpoes-condominios-logisticos.png',
+  },
+  {
+    title: 'Varejo e atacarejo',
+    description:
+      'Empreendimentos desenvolvidos para grandes operadores comerciais, com foco em localização e operação de longo prazo.',
+    image: '/varejo-atacarejo.png',
+  },
+  {
+    title: 'Educação e tecnologia',
+    description:
+      'Imóveis voltados para instituições de ensino, centros de inovação e operações corporativas.',
+    image: '/educacao-tecnologia.png',
+  },
+  {
+    title: 'Corporativo e operações especiais',
+    description:
+      'Projetos desenvolvidos para empresas que precisam de infraestrutura técnica, segurança e confiabilidade.',
+    image: '/corporativo-operacoes-especiais.png',
+  },
+]
+
+export const builtToSuitSteps = [
+  {
+    title: 'Entendimento da demanda',
+    description: 'Análise da operação, localização, área, prazo e perfil do contrato.',
+  },
+  {
+    title: 'Estruturação do projeto',
+    description: 'Desenvolvimento técnico, jurídico e financeiro do empreendimento.',
+  },
+  {
+    title: 'Execução da obra',
+    description: 'Gestão da construção com foco em qualidade, prazo e aderência à operação.',
+  },
+  {
+    title: 'Locação de longo prazo',
+    description: 'Contrato estruturado para dar previsibilidade às partes.',
   },
 ]
 
 export const portfolioItems = [
   {
-    id: 'p1',
-    title: 'Parque Logístico SP',
-    category: 'Built to Suit',
-    image: 'https://img.usecurling.com/p/600/400?q=industrial%20park',
-    description:
-      'Desenvolvimento completo de galpões logísticos classe AAA, desenhados sob medida para operações de e-commerce e varejo de grande escala.',
-    location: 'Guarulhos, SP',
-    area: '120.000 m²',
-    status: 'Entregue',
+    id: 'syslog',
+    title: 'Syslog',
+    category: 'Logístico',
+    image: '/syslog.png',
+    description: 'Empreendimento logístico em Jaboatão dos Guararapes, PE.',
+    location: 'Jaboatão dos Guararapes, PE',
+    details: ['ABL: 126.015 m²', 'Área do terreno: 325.555 m²', 'Entrega dos blocos: 2025'],
   },
   {
-    id: 'p2',
-    title: 'Maxxima One',
-    category: 'Lajes Corporativas',
-    image: 'https://img.usecurling.com/p/600/400?q=glass%20building',
-    description:
-      'Edifício corporativo com certificação LEED Platinum, oferecendo o que há de mais moderno em infraestrutura e sustentabilidade.',
-    location: 'São Paulo, SP',
-    area: '45.000 m²',
-    status: 'Entregue',
+    id: 'jmf-1',
+    title: 'Terminal Logístico JMF 1',
+    category: 'Logístico',
+    image: '/terminal-jmf1.png',
+    description: 'Terminal logístico com clientes diversos em Jaboatão dos Guararapes, PE.',
+    location: 'Jaboatão dos Guararapes, PE',
+    details: ['ABL: 65.828 m²', 'Área do terreno: 105.400 m²', 'Clientes diversos'],
   },
   {
-    id: 'p3',
-    title: 'Fazenda Sol Poente',
-    category: 'Agropecuária',
-    image: 'https://img.usecurling.com/p/600/400?q=agriculture%20farm',
-    description:
-      'Operação de agricultura de precisão com alta tecnologia integrada para otimização de safra e redução de impacto ambiental.',
-    location: 'Mato Grosso',
-    area: '15.000 Hectares',
-    status: 'Em Operação',
+    id: 'ajam-1',
+    title: 'Condomínio Industrial AJAM 1',
+    category: 'Industrial',
+    image: '/condominio-industrial-ajam.png',
+    description: 'Condomínio industrial com participação integral do grupo.',
+    location: 'Jaboatão dos Guararapes, PE',
+    details: ['ABL: 41.207 m²', 'Área do terreno: 100.649 m²', 'Participação do Grupo: 100%'],
   },
   {
-    id: 'p4',
-    title: 'Complexo Solar Nordeste',
-    category: 'Energia',
-    image: 'https://img.usecurling.com/p/600/400?q=solar%20farm',
-    description:
-      'Usinas fotovoltaicas de alta eficiência integradas ao grid nacional, gerando energia limpa e retornos consistentes.',
-    location: 'Bahia',
-    area: '150 MWp',
-    status: 'Em Operação',
+    id: 'mateus-boa-viagem',
+    title: 'Supermercado Mateus Boa Viagem',
+    category: 'Varejo',
+    image: '/mateus-boa-viagem.png',
+    description: 'Ativo comercial desenvolvido para operação de longo prazo.',
+    location: 'Recife, PE',
+    details: [
+      'ABL: 42.448,49 m²',
+      'Área do terreno: 41.729,87 m²',
+      'Vigência do contrato: 03/2048',
+    ],
+  },
+  {
+    id: 'ons',
+    title: 'ONS',
+    category: 'Corporativo',
+    image: '/ons.png',
+    description: 'Imóvel corporativo para o Operador Nacional do Sistema Elétrico.',
+    location: 'Recife, PE',
+    details: [
+      'Cliente: Operador Nacional do Sistema Elétrico',
+      'ABL: 4.800 m²',
+      'Certificações Green Building e Tier 3',
+    ],
+  },
+  {
+    id: 'hotel-centro-convencoes',
+    title: 'Hotel e Centro de Convenções',
+    category: 'Hotelaria e eventos',
+    image: '/hotel-centro-convencoes.png',
+    description: 'Complexo hoteleiro e de convenções em operação no Recife.',
+    location: 'Recife, PE',
+    details: [
+      'Hotel inaugurado em agosto de 2024',
+      'Centro de Convenções inaugurado em setembro de 2024',
+      'Capacidade aproximada: 7.000 pessoas',
+    ],
+  },
+]
+
+export const energyAssets = [
+  {
+    title: 'Salto Pilão',
+    location: 'Apiúna, SC',
+    image: '/salto-pilao.png',
+    details: ['Início da operação: 12/2009', 'Capacidade instalada: 191,89 MW'],
+  },
+  {
+    title: 'Ibirama Energética',
+    location: 'Ibirama, SC',
+    image: '/ibirama-energetica.png',
+    details: ['Início da operação: 12/2010', 'Capacidade instalada: 21 MW'],
+  },
+  {
+    title: 'PCH Poço Fundo',
+    location: 'São José do Vale do Rio Preto, RJ',
+    image: '/pch-poco-fundo.png',
+    details: ['Início da operação: setembro de 2020', 'Capacidade instalada: 14 MW'],
+  },
+  {
+    title: 'Parques Eólicos Miassaba, Brasventos e Vitória',
+    location: 'RN e PB',
+    image: '/parques-eolicos.png',
+    details: [
+      'Ativos de geração eólica com participação do grupo em diferentes estruturas societárias.',
+    ],
+  },
+  {
+    title: 'PCH Santa Luzia',
+    location: 'São Desidério, BA',
+    image: '/pch-santa-luzia.png',
+    details: ['PCH de 17 MW em construção', 'Previsão de início de operação: abril de 2026'],
+  },
+]
+
+export const agroAssets = [
+  {
+    title: 'Fazenda Bela Vista',
+    location: 'Pará',
+    image: '/fazenda-bela-vista.png',
+    details: [
+      'Área: 15.271,53 hectares',
+      'Rebanho atual: 10.500 matrizes',
+      'Capacidade média: 20.000 cabeças',
+      'Finalidade: fornecimento de bezerros e novilhas F-1',
+    ],
+  },
+  {
+    title: 'Fazendas Eldorado e Raio de Luz',
+    location: 'Tocantins',
+    image: '/fazendas-eldorado-raios-de-luz.png',
+    details: [
+      'Área: 6.789,06 hectares',
+      'Rebanho: 7.500 cabeças de gado',
+      'Capacidade de engorda a pasto: 8.000 cabeças',
+      'Integração lavoura-pasto em implantação',
+      'Fábrica de ração, silo e confinamento',
+    ],
   },
 ]
 
 export const futureProjects = [
   {
-    title: 'Eco-Resort Litoral',
-    type: 'Hospitality',
-    value: 'R$ 250M',
-    image: 'https://img.usecurling.com/p/400/300?q=luxury%20resort',
+    title: 'Terminal Logístico LX',
+    location: 'Jaboatão dos Guararapes, PE',
+    details: [
+      'ABL prevista: 59.000 m²',
+      'Área do terreno: 140.270 m²',
+      'Entrega prevista em fases',
+    ],
+    image: '/terminal-lx.png',
   },
   {
-    title: 'Data Center Hub',
-    type: 'Infraestrutura',
-    value: 'R$ 400M',
-    image: 'https://img.usecurling.com/p/400/300?q=data%20center',
+    title: 'PCH Santa Luzia',
+    location: 'São Desidério, BA',
+    details: [
+      'PCH de 17 MW em construção',
+      'Garantia física: 10,0 MWm',
+      'Previsão de operação: abril de 2026',
+    ],
+    image: '/pch-santa-luzia-2.png',
   },
   {
-    title: 'Complexo Eólico Sul',
-    type: 'Energia Limpa',
-    value: 'R$ 350M',
-    image: 'https://img.usecurling.com/p/400/300?q=wind%20turbines',
+    title: 'PCHs Monte Alegre, Posse e São Sebastião',
+    location: 'Região próxima a Petrópolis, RJ',
+    details: ['Projetos em desenvolvimento com participação do Grupo.'],
+    image: '/pch-monte-alegre.png',
+  },
+  {
+    title: 'Áreas para futuros empreendimentos',
+    location: 'PE e RN',
+    details: [
+      'Terrenos estratégicos em Jaboatão dos Guararapes, PE, e áreas de praia em Guamaré, RN.',
+    ],
+    image: '/areas-futuros-empreendimentos.png',
   },
 ]
 
-export const partnersLogos = [
-  { name: 'Bank 1', url: 'https://img.usecurling.com/i?q=bradesco&color=solid-black' },
-  { name: 'Bank 2', url: 'https://img.usecurling.com/i?q=itau&color=solid-black' },
-  { name: 'Bank 3', url: 'https://img.usecurling.com/i?q=santander&color=solid-black' },
-  { name: 'Fund 1', url: 'https://img.usecurling.com/i?q=blackrock&color=solid-black' },
-  { name: 'Fund 2', url: 'https://img.usecurling.com/i?q=jpmorgan&color=solid-black' },
+export const differentials = [
+  {
+    title: 'Decisão próxima e ágil',
+    description: 'Uma estrutura empresarial com capacidade de análise e resposta rápida.',
+  },
+  {
+    title: 'Experiência em contratos de longo prazo',
+    description: 'Histórico de ativos locados para empresas, instituições e operadores relevantes.',
+  },
+  {
+    title: 'Capacidade técnica',
+    description: 'Gestão de projetos de engenharia, implantação e operação patrimonial.',
+  },
+  {
+    title: 'Portfólio diversificado',
+    description: 'Atuação em imóveis corporativos, energia e agropecuária.',
+  },
+  {
+    title: 'Visão de permanência',
+    description: 'Projetos pensados para operação, relacionamento e valorização ao longo do tempo.',
+  },
+]
+
+export const clientNames = [
+  'Atacadão',
+  'Mateus',
+  'ONS',
+  'Teleperformance',
+  'CESAR',
+  'Accenture',
+  'Caixa Econômica',
+  'LIQ',
+  'Santander',
+  'UNIFACS',
+  'Grupo Via Sul',
+  'UPE',
+]
+
+export const interestOptions = [
+  'Built to Suit',
+  'Locação',
+  'Parceria imobiliária',
+  'Energia',
+  'Agropecuária',
+  'Terrenos e novos projetos',
+  'Institucional',
 ]

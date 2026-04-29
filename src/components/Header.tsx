@@ -8,13 +8,25 @@ import { Menu } from 'lucide-react'
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('')
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
+    const handleScroll = () => setIsScrolled(window.scrollY > 50)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(`#${entry.target.id}`)
+        })
+      },
+      { rootMargin: '-50% 0px -50% 0px', threshold: 0 },
+    )
+    document.querySelectorAll('section[id]').forEach((s) => observer.observe(s))
+    return () => observer.disconnect()
   }, [])
 
   const handleNavClick = (href: string) => {
@@ -28,20 +40,19 @@ export function Header() {
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b',
+        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
         isScrolled
-          ? 'bg-white/95 backdrop-blur-md border-border py-4 shadow-sm'
-          : 'bg-white/50 backdrop-blur-sm border-transparent py-6',
+          ? 'bg-white/95 backdrop-blur-md border-b border-border py-4 shadow-sm'
+          : 'bg-transparent border-b border-transparent py-6',
       )}
     >
       <div className="container flex items-center justify-between">
-        <a href="#hero" className="flex items-center gap-2 z-50 relative">
-          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-sm">
-            <span className="font-heading font-bold text-white text-xl">M</span>
-          </div>
-          <span className="font-heading font-bold text-xl tracking-wide hidden sm:block text-foreground">
-            Maxxima
-          </span>
+        <a href="#hero" className="z-50 relative">
+          <img
+            src={isScrolled ? '/Maxxima-Preta.png' : '/Maxxima-Branca.png'}
+            alt="Maxxima Empreendimentos"
+            className="h-8 w-auto transition-all duration-300"
+          />
         </a>
 
         {/* Desktop Nav */}
@@ -50,16 +61,25 @@ export function Header() {
             <button
               key={link.label}
               onClick={() => handleNavClick(link.href)}
-              className="text-sm font-medium hover:text-primary transition-colors text-muted-foreground hover:text-foreground"
+              className={cn(
+                'text-sm font-medium transition-colors cursor-pointer',
+                isScrolled
+                  ? activeSection === link.href
+                    ? 'text-primary font-semibold'
+                    : 'text-muted-foreground hover:text-primary'
+                  : activeSection === link.href
+                    ? 'text-white font-semibold'
+                    : 'text-white/80 hover:text-white',
+              )}
             >
               {link.label}
             </button>
           ))}
           <Button
-            className="bg-primary hover:bg-primary/90 text-white font-semibold hover:scale-105 transition-transform ml-4 rounded-full px-6 shadow-md"
+            className="bg-primary hover:bg-primary/90 text-white font-semibold ml-4 rounded-full px-6 shadow-md hover:shadow-xl transition-all duration-200"
             onClick={() => handleNavClick('#contato')}
           >
-            Agende uma Reunião Estratégica
+            Fale com a Maxxima
           </Button>
         </nav>
 
@@ -67,7 +87,11 @@ export function Header() {
         <div className="md:hidden flex items-center">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-foreground">
+              <Button
+                variant="ghost"
+                size="icon"
+                className={cn(isScrolled ? 'text-foreground' : 'text-white hover:bg-white/10')}
+              >
                 <Menu className="w-6 h-6" />
               </Button>
             </SheetTrigger>
@@ -86,7 +110,7 @@ export function Header() {
                   className="bg-primary hover:bg-primary/90 text-white font-semibold mt-4 w-full rounded-full shadow-md"
                   onClick={() => handleNavClick('#contato')}
                 >
-                  Agende uma Reunião Estratégica
+                  Fale com a Maxxima
                 </Button>
               </nav>
             </SheetContent>

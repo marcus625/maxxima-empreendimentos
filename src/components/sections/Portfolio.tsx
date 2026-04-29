@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useInView } from '@/hooks/use-in-view'
 import { cn } from '@/lib/utils'
 import { portfolioItems } from '@/lib/data'
+import { Button } from '@/components/ui/button'
 import {
   Dialog,
   DialogContent,
@@ -9,65 +10,85 @@ import {
   DialogTitle,
   DialogDescription,
 } from '@/components/ui/dialog'
-import { MapPin, Expand, Activity } from 'lucide-react'
+import { ArrowRight, MapPin } from 'lucide-react'
 
 export function Portfolio() {
   const { ref, isInView } = useInView()
   const [selectedItem, setSelectedItem] = useState<(typeof portfolioItems)[0] | null>(null)
 
+  const scrollToContact = () => {
+    document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
     <section
       id="portfolio"
-      className="py-24 bg-muted/20"
+      className="py-14 md:py-20 bg-muted/20"
       ref={ref as React.RefObject<HTMLDivElement>}
     >
       <div className="container">
-        <div className={cn('mb-16 text-center opacity-0', isInView && 'animate-fade-in-up')}>
-          <h2 className="font-heading text-4xl font-bold mb-4">
-            Galeria de <span className="text-primary">Ativos</span>
+        <div
+          className={cn('mb-8 md:mb-10 text-center opacity-0', isInView && 'animate-fade-in-up')}
+        >
+          <h2 className="font-heading text-4xl md:text-5xl font-bold mb-4">
+            Portfólio imobiliário em <span className="text-primary">destaque</span>
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto font-light">
-            Conheça os detalhes de nossos projetos mais emblemáticos.
+          <p className="text-muted-foreground text-base md:text-lg max-w-3xl mx-auto font-light">
+            Projetos que traduzem escala, técnica e permanência. A Maxxima desenvolveu e participa
+            de empreendimentos em diferentes formatos, regiões e setores.
           </p>
         </div>
 
         <div
           className={cn(
-            'columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 opacity-0',
+            'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 opacity-0',
             isInView && 'animate-fade-in-up',
           )}
         >
-          {portfolioItems.map((item, idx) => (
-            <div
+          {portfolioItems.map((item) => (
+            <button
               key={item.id}
-              className="break-inside-avoid group relative overflow-hidden rounded-[2rem] cursor-pointer bg-white shadow-sm hover:shadow-xl transition-all duration-500 border border-border/50"
+              type="button"
+              className="group overflow-hidden rounded-2xl cursor-pointer bg-white shadow-sm hover:shadow-xl transition-all duration-500 border border-border/50 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               onClick={() => setSelectedItem(item)}
             >
-              <div
-                className={cn(
-                  'overflow-hidden relative',
-                  idx % 2 === 0 ? 'aspect-[4/5]' : 'aspect-square',
-                )}
-              >
+              <div className="overflow-hidden relative aspect-[16/10]">
                 <img
                   src={item.image}
                   alt={item.title}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-              </div>
-              <div className="absolute inset-0 bg-white/90 backdrop-blur-sm flex flex-col justify-center p-8 opacity-0 group-hover:opacity-100 transition-all duration-500 text-center">
-                <span className="text-primary text-xs font-bold uppercase tracking-wider mb-3">
+                <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-bold text-primary shadow-sm">
                   {item.category}
                 </span>
-                <h3 className="font-heading text-2xl font-bold text-foreground mb-3 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+              </div>
+              <div className="p-5">
+                <h3 className="font-heading text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
                   {item.title}
                 </h3>
-                <p className="text-muted-foreground text-sm flex items-center justify-center gap-1 font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+                <p className="text-muted-foreground text-sm flex items-center gap-1.5 font-medium mb-3">
                   <MapPin className="w-4 h-4 text-primary" /> {item.location}
                 </p>
+                <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+                  {item.description}
+                </p>
+                <span className="mt-4 inline-flex text-sm font-semibold text-primary">
+                  Ver detalhes
+                </span>
               </div>
-            </div>
+            </button>
           ))}
+        </div>
+
+        <div className="mt-10 md:mt-12 flex justify-center">
+          <Button
+            onClick={scrollToContact}
+            className="bg-primary hover:bg-primary/90 text-white font-semibold rounded-full px-7 shadow-md"
+          >
+            Ver mais empreendimentos
+            <ArrowRight className="ml-2 w-5 h-5" />
+          </Button>
         </div>
 
         {/* Modal/Dialog */}
@@ -79,6 +100,7 @@ export function Portfolio() {
                   <img
                     src={selectedItem.image}
                     alt={selectedItem.title}
+                    loading="lazy"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold text-primary shadow-sm">
@@ -95,7 +117,7 @@ export function Portfolio() {
                     </DialogDescription>
                   </DialogHeader>
 
-                  <div className="space-y-6 mt-auto">
+                  <div className="space-y-4 mt-auto">
                     <div className="flex items-center gap-4 pb-4 border-b border-border">
                       <MapPin className="w-5 h-5 text-primary" />
                       <div>
@@ -103,20 +125,14 @@ export function Portfolio() {
                         <p className="font-semibold text-foreground">{selectedItem.location}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-4 pb-4 border-b border-border">
-                      <Expand className="w-5 h-5 text-primary" />
-                      <div>
-                        <p className="text-sm text-muted-foreground">Dimensão</p>
-                        <p className="font-semibold text-foreground">{selectedItem.area}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-4">
-                      <Activity className="w-5 h-5 text-primary" />
-                      <div>
-                        <p className="text-sm text-muted-foreground">Status Operacional</p>
-                        <p className="font-semibold text-foreground">{selectedItem.status}</p>
-                      </div>
-                    </div>
+                    {selectedItem.details.map((detail) => (
+                      <p
+                        key={detail}
+                        className="text-sm text-muted-foreground border-b border-border pb-4 last:border-b-0"
+                      >
+                        {detail}
+                      </p>
+                    ))}
                   </div>
                 </div>
               </div>

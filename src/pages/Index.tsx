@@ -8,6 +8,7 @@ import { EnergyAgro } from '@/components/sections/EnergyAgro'
 import { FutureProjects } from '@/components/sections/FutureProjects'
 import { Differentials } from '@/components/sections/Differentials'
 import { Partners } from '@/components/sections/Partners'
+import { FinalCall } from '@/components/sections/FinalCall'
 import { Contact } from '@/components/sections/Contact'
 
 const Index = () => {
@@ -23,6 +24,7 @@ const Index = () => {
       <FutureProjects />
       <Differentials />
       <Partners />
+      <FinalCall />
       <Contact />
     </div>
   )
